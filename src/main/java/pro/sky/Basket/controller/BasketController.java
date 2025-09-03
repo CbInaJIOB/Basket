@@ -1,15 +1,12 @@
 package pro.sky.Basket.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import pro.sky.Basket.service.BasketService;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/store/order")
+@RequestMapping(path = "/store/order", method = {RequestMethod.GET, RequestMethod.POST})
 public class BasketController {
     private final BasketService basketService;
 
@@ -17,7 +14,7 @@ public class BasketController {
         this.basketService = basketService;
     }
 
-    @GetMapping("/add")
+    @PostMapping("/add")
     public String addItems(@RequestParam List<Integer> item) {
         basketService.addItems(item);
         return "Товар с индексом " + item.toString() + "добавлен";
